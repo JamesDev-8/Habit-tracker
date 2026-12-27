@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habit Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div class="app-title-group">
+        <h1>Habit Tracker</h1>
+        <p id="today-date" class="today-date"></p>
+        <p id="account-status" class="account-status" hidden></p>
+      </div>
+      <div class="header-actions">
+        <a id="auth-link" href="login.html" class="btn-header-link">Sign in</a>
+        <button id="auth-signout" type="button" class="btn-header-link" hidden>Sign out</button>
+        <button id="theme-toggle" type="button" class="btn-theme" aria-label="Switch to dark mode"
+          aria-pressed="false">🌙</button>
+      </div>
+    </header>
+
+    <section class="progress" aria-live="polite">
+      <div class="progress-header">
+        <p id="progress-text" class="progress-text">0 / 0 done today</p>
+        <span id="progress-percent" class="progress-percent">0%</span>
+      </div>
+      <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+        aria-labelledby="progress-text">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <p id="progress-celebration" class="progress-celebration" hidden>All done today! 🎉</p>
+    </section>
+
+    <form id="habit-form" class="habit-form" novalidate>
+      <label for="habit-input" class="sr-only">New habit</label>
+      <input id="habit-input" class="habit-input" type="text" maxlength="60" placeholder="e.g. Read 10 pages"
+        autocomplete="off" required />
+      <button type="submit" class="btn-add">Add</button>
+    </form>
+
+    <p id="error-message" class="error" role="alert" hidden></p>
+
+    <ul id="habit-list" class="habit-list"></ul>
+
+    <p id="empty-state" class="empty-state" hidden>
+      No habits yet. Add your first one!
+    </p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/habits.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

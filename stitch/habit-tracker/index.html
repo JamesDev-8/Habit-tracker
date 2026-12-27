@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Habit Tracker</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed-variant": "#3c4854",
+            "on-secondary-container": "#586470",
+            "on-tertiary-container": "#fffbff",
+            "surface-container-highest": "#dee4dd",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-container": "#f6fff6",
+            "secondary-fixed-dim": "#bcc8d6",
+            "on-secondary-fixed": "#111d27",
+            "surface-variant": "#dee4dd",
+            "surface-bright": "#f5fbf4",
+            "surface-dim": "#d6dcd5",
+            "on-tertiary": "#ffffff",
+            "inverse-primary": "#71dba2",
+            "tertiary-container": "#b9555c",
+            "primary": "#006a42",
+            "on-primary": "#ffffff",
+            "primary-fixed-dim": "#71dba2",
+            "on-primary-fixed": "#002112",
+            "secondary": "#54606c",
+            "surface-container": "#eaefe9",
+            "on-tertiary-fixed": "#40000b",
+            "on-secondary": "#ffffff",
+            "tertiary-fixed-dim": "#ffb3b5",
+            "primary-fixed": "#8ef8bd",
+            "background": "#f5fbf4",
+            "primary-container": "#008655",
+            "outline": "#6e7a71",
+            "on-error": "#ffffff",
+            "inverse-on-surface": "#edf2eb",
+            "on-primary-fixed-variant": "#005232",
+            "outline-variant": "#bdcabf",
+            "error-container": "#ffdad6",
+            "error": "#ba1a1a",
+            "on-background": "#171d19",
+            "on-tertiary-fixed-variant": "#7e2931",
+            "secondary-container": "#d5e1ef",
+            "surface-container-high": "#e4eae3",
+            "on-error-container": "#93000a",
+            "surface-container-low": "#f0f5ee",
+            "surface": "#f5fbf4",
+            "inverse-surface": "#2c322d",
+            "tertiary": "#9a3d45",
+            "secondary-fixed": "#d8e4f2",
+            "on-surface-variant": "#3e4941",
+            "surface-tint": "#006c44",
+            "on-surface": "#171d19",
+            "tertiary-fixed": "#ffdada"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "2rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "label-md": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-xl": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-background text-on-background font-body-lg antialiased min-h-screen flex flex-col items-center justify-start py-space-xl px-space-md">
+<main class="w-full max-w-[500px] flex flex-col gap-space-lg">
+<!-- 1. Header -->
+<header class="flex flex-col gap-space-xs px-space-xs">
+<h1 class="text-headline-xl font-headline-xl text-on-surface">Habit Tracker</h1>
+<p class="text-body-md font-body-md text-on-surface-variant">Monday, 21 December 2026</p>
+</header>
+<!-- 2. Daily Progress Card -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm border border-outline-variant flex flex-col gap-space-md">
+<div class="flex justify-between items-center">
+<span class="text-body-lg font-body-lg font-medium text-on-surface" id="progress-text">3 / 5 done today</span>
+<span class="text-headline-md font-headline-md text-primary font-bold" id="progress-percentage">60%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2.5 overflow-hidden">
+<div class="bg-[#2f9e6b] h-2.5 rounded-full transition-all duration-300" id="progress-bar" style="width: 60%"></div>
+</div>
+</section>
+<!-- 3. Add Habit Form -->
+<form class="flex gap-space-sm" id="add-habit-form">
+<input autocomplete="off" class="flex-1 bg-surface-container-lowest border border-outline-variant rounded-xl px-space-md py-space-sm text-body-lg font-body-lg text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:ring-2 focus:ring-[#2f9e6b] focus:border-transparent transition-all" id="habit-input" placeholder="e.g. Read 10 pages" type="text"/>
+<button class="bg-[#2f9e6b] hover:bg-primary-container text-on-primary font-label-md font-medium px-space-lg py-space-sm rounded-xl transition-all duration-200 flex items-center justify-center shadow-sm cursor-pointer" type="submit">
+        Add
+      </button>
+</form>
+<!-- 4. Habit List -->
+<div class="flex flex-col gap-space-md" id="habit-list">
+<!-- Row 1 -->
+<div class="habit-item bg-[#edf7ed] border border-[#c6e7c6] rounded-xl p-space-md flex items-center justify-between shadow-sm transition-all" data-completed="true">
+<div class="flex items-center gap-space-md flex-1 min-w-0">
+<button class="checkbox-btn w-6 h-6 rounded-md bg-[#2f9e6b] flex items-center justify-center text-white shrink-0 transition-transform active:scale-95 cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</button>
+<span class="habit-title text-body-lg font-body-lg text-on-surface line-through truncate">Drink 2L of water</span>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<span class="bg-surface-container-high text-on-surface-variant font-label-sm px-space-sm py-1 rounded-full">🔥 3</span>
+<button aria-label="Edit habit" class="edit-btn text-on-surface-variant hover:text-primary p-1 rounded transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button aria-label="Delete habit" class="delete-btn text-on-surface-variant hover:text-error p-1 rounded transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="habit-item bg-[#edf7ed] border border-[#c6e7c6] rounded-xl p-space-md flex items-center justify-between shadow-sm transition-all" data-completed="true">
+<div class="flex items-center gap-space-md flex-1 min-w-0">
+<button class="checkbox-btn w-6 h-6 rounded-md bg-[#2f9e6b] flex items-center justify-center text-white shrink-0 transition-transform active:scale-95 cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</button>
+<span class="habit-title text-body-lg font-body-lg text-on-surface line-through truncate">Read 10 pages</span>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<span class="bg-surface-container-high text-on-surface-variant font-label-sm px-space-sm py-1 rounded-full">🔥 7</span>
+<button aria-label="Edit habit" class="edit-btn text-on-surface-variant hover:text-primary p-1 rounded transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button aria-label="Delete habit" class="delete-btn text-on-surface-variant hover:text-error p-1 rounded transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="habit-item bg-surface-container-lowest border border-outline-variant rounded-xl p-space-md flex items-center justify-between shadow-sm transition-all" data-completed="false">
+<div class="flex items-center gap-space-md flex-1 min-w-0">
+<button class="checkbox-btn w-6 h-6 rounded-md border-2 border-outline-variant bg-surface flex items-center justify-center text-transparent shrink-0 transition-transform active:scale-95 cursor-pointer hover:border-[#2f9e6b]" type="button">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</button>
+<span class="habit-title text-body-lg font-body-lg text-on-surface truncate">Exercise</span>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<span class="bg-surface-container-high text-on-surface-variant font-label-sm px-space-sm py-1 rounded-full">🔥 0</span>
+<button aria-label="Edit habit" class="edit-btn text-on-surface-variant hover:text-primary p-1 rounded transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button aria-label="Delete habit" class="delete-btn text-on-surface-variant hover:text-error p-1 rounded transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="habit-item bg-surface-container-lowest border border-outline-variant rounded-xl p-space-md flex items-center justify-between shadow-sm transition-all" data-completed="false">
+<div class="flex items-center gap-space-md flex-1 min-w-0">
+<button class="checkbox-btn w-6 h-6 rounded-md border-2 border-outline-variant bg-surface flex items-center justify-center text-transparent shrink-0 transition-transform active:scale-95 cursor-pointer hover:border-[#2f9e6b]" type="button">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</button>
+<span class="habit-title text-body-lg font-body-lg text-on-surface truncate">Meditate</span>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<span class="bg-surface-container-high text-on-surface-variant font-label-sm px-space-sm py-1 rounded-full">🔥 2</span>
+<button aria-label="Edit habit" class="edit-btn text-on-surface-variant hover:text-primary p-1 rounded transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button aria-label="Delete habit" class="delete-btn text-on-surface-variant hover:text-error p-1 rounded transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Row 5 -->
+<div class="habit-item bg-[#edf7ed] border border-[#c6e7c6] rounded-xl p-space-md flex items-center justify-between shadow-sm transition-all" data-completed="true">
+<div class="flex items-center gap-space-md flex-1 min-w-0">
+<button class="checkbox-btn w-6 h-6 rounded-md bg-[#2f9e6b] flex items-center justify-center text-white shrink-0 transition-transform active:scale-95 cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</button>
+<span class="habit-title text-body-lg font-body-lg text-on-surface line-through truncate">Sleep before 11pm</span>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<span class="bg-surface-container-high text-on-surface-variant font-label-sm px-space-sm py-1 rounded-full">🔥 1</span>
+<button aria-label="Edit habit" class="edit-btn text-on-surface-variant hover:text-primary p-1 rounded transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button aria-label="Delete habit" class="delete-btn text-on-surface-variant hover:text-error p-1 rounded transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const habitList = document.getElementById('habit-list');
+      const habitForm = document.getElementById('add-habit-form');
+      const habitInput = document.getElementById('habit-input');
+      const progressText = document.getElementById('progress-text');
+      const progressPercentage = document.getElementById('progress-percentage');
+      const progressBar = document.getElementById('progress-bar');
+
+      function updateProgress() {
+        const items = habitList.querySelectorAll('.habit-item');
+        const total = items.length;
+        let completed = 0;
+        items.forEach(item => {
+          if (item.getAttribute('data-completed') === 'true') {
+            completed++;
+          }
+        });
+
+        const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
+        progressText.textContent = `${completed} / ${total} done today`;
+        progressPercentage.textContent = `${percentage}%`;
+        progressBar.style.width = `${percentage}%`;
+      }
+
+      function attachItemListeners(item) {
+        const checkboxBtn = item.querySelector('.checkbox-btn');
+        const habitTitle = item.querySelector('.habit-title');
+        const deleteBtn = item.querySelector('.delete-btn');
+        const editBtn = item.querySelector('.edit-btn');
+
+        checkboxBtn.addEventListener('click', () => {
+          const isCompleted = item.getAttribute('data-completed') === 'true';
+          if (isCompleted) {
+            item.setAttribute('data-completed', 'false');
+            item.className = "habit-item bg-surface-container-lowest border border-outline-variant rounded-xl p-space-md flex items-center justify-between shadow-sm transition-all";
+            checkboxBtn.className = "checkbox-btn w-6 h-6 rounded-md border-2 border-outline-variant bg-surface flex items-center justify-center text-transparent shrink-0 transition-transform active:scale-95 cursor-pointer hover:border-[#2f9e6b]";
+            checkboxBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">check</span>';
+            habitTitle.classList.remove('line-through');
+          } else {
+            item.setAttribute('data-completed', 'true');
+            item.className = "habit-item bg-[#edf7ed] border border-[#c6e7c6] rounded-xl p-space-md flex items-center justify-between shadow-sm transition-all";
+            checkboxBtn.className = "checkbox-btn w-6 h-6 rounded-md bg-[#2f9e6b] flex items-center justify-center text-white shrink-0 transition-transform active:scale-95 cursor-pointer";
+            checkboxBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">check</span>';
+            habitTitle.classList.add('line-through');
+          }
+          updateProgress();
+        });
+
+        deleteBtn.addEventListener('click', () => {
+          item.style.opacity = '0';
+          item.style.transform = 'scale(0.95)';
+          item.style.transition = 'all 0.2s ease';
+          setTimeout(() => {
+            item.remove();
+            updateProgress();
+          }, 200);
+        });
+
+        editBtn.addEventListener('click', () => {
+          const currentText = habitTitle.textContent;
+          const newText = prompt('Edit habit:', currentText);
+          if (newText !== null && newText.trim() !== '') {
+            habitTitle.textContent = newText.trim();
+          }
+        });
+      }
+
+      // Attach to initial items
+      document.querySelectorAll('.habit-item').forEach(item => {
+        attachItemListeners(item);
+      });
+
+      // Add new habit form handling
+      habitForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = habitInput.value.trim();
+        if (!text) return;
+
+        const newItem = document.createElement('div');
+        newItem.className = "habit-item bg-surface-container-lowest border border-outline-variant rounded-xl p-space-md flex items-center justify-between shadow-sm transition-all";
+        newItem.setAttribute('data-completed', 'false');
+        newItem.innerHTML = `
+          <div class="flex items-center gap-space-md flex-1 min-w-0">
+            <button type="button" class="checkbox-btn w-6 h-6 rounded-md border-2 border-outline-variant bg-surface flex items-center justify-center text-transparent shrink-0 transition-transform active:scale-95 cursor-pointer hover:border-[#2f9e6b]">
+              <span class="material-symbols-outlined text-[18px]">check</span>
+            </button>
+            <span class="habit-title text-body-lg font-body-lg text-on-surface truncate">${text}</span>
+          </div>
+          <div class="flex items-center gap-space-sm shrink-0">
+            <span class="bg-surface-container-high text-on-surface-variant font-label-sm px-space-sm py-1 rounded-full">🔥 0</span>
+            <button type="button" class="edit-btn text-on-surface-variant hover:text-primary p-1 rounded transition-colors cursor-pointer" aria-label="Edit habit">
+              <span class="material-symbols-outlined text-[20px]">edit</span>
+            </button>
+            <button type="button" class="delete-btn text-on-surface-variant hover:text-error p-1 rounded transition-colors cursor-pointer" aria-label="Delete habit">
+              <span class="material-symbols-outlined text-[20px]">delete</span>
+            </button>
+          </div>
+        `;
+
+        habitList.appendChild(newItem);
+        attachItemListeners(newItem);
+        habitInput.value = '';
+        updateProgress();
+      });
+
+      updateProgress();
+    });
+  </script>
+</body></html>

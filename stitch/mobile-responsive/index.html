@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error-container": "#93000a",
+            "on-background": "#171d19",
+            "surface": "#f5fbf4",
+            "tertiary-container": "#b9555c",
+            "on-tertiary": "#ffffff",
+            "surface-bright": "#f5fbf4",
+            "surface-container-highest": "#dee4dd",
+            "on-secondary": "#ffffff",
+            "surface-dim": "#d6dcd5",
+            "secondary-fixed": "#d8e4f2",
+            "primary-fixed": "#8ef8bd",
+            "secondary": "#54606c",
+            "surface-tint": "#006c44",
+            "primary": "#006a42",
+            "on-primary-container": "#f6fff6",
+            "primary-container": "#008655",
+            "on-primary": "#ffffff",
+            "on-surface-variant": "#3e4941",
+            "background": "#f5fbf4",
+            "on-primary-fixed-variant": "#005232",
+            "primary-fixed-dim": "#71dba2",
+            "error-container": "#ffdad6",
+            "surface-variant": "#dee4dd",
+            "secondary-fixed-dim": "#bcc8d6",
+            "on-secondary-fixed": "#111d27",
+            "on-surface": "#171d19",
+            "on-tertiary-container": "#fffbff",
+            "surface-container-high": "#e4eae3",
+            "error": "#ba1a1a",
+            "outline-variant": "#bdcabf",
+            "on-secondary-container": "#586470",
+            "secondary-container": "#d5e1ef",
+            "surface-container-low": "#f0f5ee",
+            "on-secondary-fixed-variant": "#3c4854",
+            "inverse-on-surface": "#edf2eb",
+            "outline": "#6e7a71",
+            "tertiary-fixed-dim": "#ffb3b5",
+            "inverse-primary": "#71dba2",
+            "tertiary-fixed": "#ffdada",
+            "on-error": "#ffffff",
+            "inverse-surface": "#2c322d",
+            "on-tertiary-fixed": "#40000b",
+            "on-tertiary-fixed-variant": "#7e2931",
+            "surface-container": "#eaefe9",
+            "tertiary": "#9a3d45",
+            "on-primary-fixed": "#002112",
+            "surface-container-lowest": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "margin": "2rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem",
+            "gutter": "1.5rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-xl": ["Inter"],
+            "body-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg": ["Inter"]
+          },
+          "fontSize": {
+            "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+            "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+            "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+            "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+            "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+            "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+            "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased flex justify-center min-h-screen">
+<div class="w-[360px] min-h-screen bg-surface flex flex-col relative pb-24 overflow-x-hidden shadow-xl">
+<!-- TopAppBar -->
+<header class="bg-surface text-primary sticky top-0 z-40 flex justify-between items-center w-full px-4 py-3">
+<div class="flex items-center space-x-3">
+<button class="text-on-surface hover:bg-surface-container p-1 rounded-lg transition-all duration-200">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div>
+<h1 class="font-headline-md text-headline-md-mobile font-bold text-primary">Habit Tracker 360</h1>
+<p class="font-body-sm text-on-surface-variant">Monday, 21 Dec 2026</p>
+</div>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface font-label-sm">
+        U
+      </div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 px-4 py-4 space-y-4 max-w-full overflow-hidden">
+<!-- Progress Card -->
+<section class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/30 shadow-sm space-y-3">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-on-surface font-semibold">2 / 4 done today</span>
+<span class="font-label-sm text-primary font-bold">50%</span>
+</div>
+<div class="w-full bg-surface-container-high h-2.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full w-1/2 transition-all duration-500"></div>
+</div>
+</section>
+<!-- Add Habit Form -->
+<section class="bg-surface-container-lowest rounded-xl p-3 border border-outline-variant/30 shadow-sm">
+<form class="flex items-center space-x-2">
+<input class="flex-1 bg-surface-container-low border border-outline-variant/50 rounded-lg px-3 py-2 text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary transition-all duration-200 min-w-0" placeholder="e.g. Read 10 pages" type="text"/>
+<button class="bg-primary text-on-primary font-label-md px-4 py-2 rounded-lg hover:bg-primary-container transition-all duration-200 flex-shrink-0" type="submit">
+            Add
+          </button>
+</form>
+</section>
+<!-- Habit List -->
+<section class="space-y-3">
+<!-- Row 1: Completed -->
+<div class="bg-surface-container-lowest rounded-xl p-3 border border-outline-variant/30 shadow-sm flex items-center justify-between gap-3">
+<div class="flex items-start space-x-3 min-w-0 flex-1">
+<button class="w-5 h-5 rounded-[4px] bg-primary text-on-primary flex items-center justify-center flex-shrink-0 mt-0.5 hover:opacity-90 transition-all duration-200">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</button>
+<div class="min-w-0 flex-1">
+<p class="font-body-md text-on-surface line-through opacity-70 truncate">Drink 2L of water</p>
+<div class="flex items-center space-x-1 mt-0.5">
+<span class="text-xs">🔥</span>
+<span class="font-body-sm text-on-surface-variant font-medium">3</span>
+</div>
+</div>
+</div>
+<div class="flex items-center space-x-1 flex-shrink-0 text-on-surface-variant">
+<button class="p-1.5 hover:bg-surface-container rounded-lg transition-all duration-200">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 hover:bg-error-container hover:text-on-error-container rounded-lg transition-all duration-200">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Row 2: Pending, Long Text -->
+<div class="bg-surface-container-lowest rounded-xl p-3 border border-outline-variant/30 shadow-sm flex items-start justify-between gap-3">
+<div class="flex items-start space-x-3 min-w-0 flex-1">
+<button class="w-5 h-5 rounded-[4px] border-2 border-outline flex items-center justify-center flex-shrink-0 mt-0.5 hover:border-primary transition-all duration-200"></button>
+<div class="min-w-0 flex-1">
+<p class="font-body-md text-on-surface break-words leading-snug">Practice acoustic guitar scales and chords for 20 minutes</p>
+<div class="flex items-center space-x-1 mt-1">
+<span class="text-xs">🔥</span>
+<span class="font-body-sm text-on-surface-variant font-medium">4</span>
+</div>
+</div>
+</div>
+<div class="flex items-center space-x-1 flex-shrink-0 text-on-surface-variant pt-0.5">
+<button class="p-1.5 hover:bg-surface-container rounded-lg transition-all duration-200">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 hover:bg-error-container hover:text-on-error-container rounded-lg transition-all duration-200">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Row 3: Pending -->
+<div class="bg-surface-container-lowest rounded-xl p-3 border border-outline-variant/30 shadow-sm flex items-center justify-between gap-3">
+<div class="flex items-start space-x-3 min-w-0 flex-1">
+<button class="w-5 h-5 rounded-[4px] border-2 border-outline flex items-center justify-center flex-shrink-0 mt-0.5 hover:border-primary transition-all duration-200"></button>
+<div class="min-w-0 flex-1">
+<p class="font-body-md text-on-surface truncate">Read 10 pages</p>
+<div class="flex items-center space-x-1 mt-0.5">
+<span class="text-xs">🔥</span>
+<span class="font-body-sm text-on-surface-variant font-medium">7</span>
+</div>
+</div>
+</div>
+<div class="flex items-center space-x-1 flex-shrink-0 text-on-surface-variant">
+<button class="p-1.5 hover:bg-surface-container rounded-lg transition-all duration-200">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 hover:bg-error-container hover:text-on-error-container rounded-lg transition-all duration-200">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Row 4: Pending -->
+<div class="bg-surface-container-lowest rounded-xl p-3 border border-outline-variant/30 shadow-sm flex items-center justify-between gap-3">
+<div class="flex items-start space-x-3 min-w-0 flex-1">
+<button class="w-5 h-5 rounded-[4px] border-2 border-outline flex items-center justify-center flex-shrink-0 mt-0.5 hover:border-primary transition-all duration-200"></button>
+<div class="min-w-0 flex-1">
+<p class="font-body-md text-on-surface truncate">Meditate</p>
+<div class="flex items-center space-x-1 mt-0.5">
+<span class="text-xs">🔥</span>
+<span class="font-body-sm text-on-surface-variant font-medium">2</span>
+</div>
+</div>
+</div>
+<div class="flex items-center space-x-1 flex-shrink-0 text-on-surface-variant">
+<button class="p-1.5 hover:bg-surface-container rounded-lg transition-all duration-200">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 hover:bg-error-container hover:text-on-error-container rounded-lg transition-all duration-200">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-[360px] z-50 flex justify-around items-center px-2 py-2 bg-surface rounded-t-xl shadow-md">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl p-2 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">today</span>
+<span class="font-label-sm mt-0.5">Today</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container hover:text-on-surface rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">checklist</span>
+<span class="font-label-sm mt-0.5">Habits</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container hover:text-on-surface rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span class="font-label-sm mt-0.5">Stats</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container hover:text-on-surface rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">person</span>
+<span class="font-label-sm mt-0.5">Profile</span>
+</a>
+</nav>
+</div>
+</body></html>
